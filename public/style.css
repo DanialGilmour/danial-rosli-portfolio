@@ -783,7 +783,8 @@ footer {
 }
 
 .details-btn:focus-visible,
-.dialog-bar button:focus-visible {
+.dialog-bar button:focus-visible,
+.report-figure a:focus-visible {
     outline: 2px solid var(--secondary);
     outline-offset: 3px;
 }
@@ -929,46 +930,22 @@ footer {
     font-size: 0.85rem;
 }
 
-.matrix {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.8rem;
-    margin-top: 1.2rem;
+.report-figure {
+    max-width: 640px;
+    margin: 1.2rem auto 0;
 }
 
-.zone {
-    padding: 1.3rem;
+.report-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
     border-radius: 1rem;
-    background: color-mix(in srgb, var(--zone) 12%, transparent);
 }
 
-.zone span {
-    color: var(--zone);
-    font-size: 0.85rem;
-}
-
-.zone h4 {
-    font-size: 1.15rem;
-}
-
-.zone p {
-    font-size: 0.95rem;
-}
-
-.zone-go {
-    --zone: #4ade80;
-}
-
-.zone-care {
-    --zone: #fbbf24;
-}
-
-.zone-later {
-    --zone: #94a3b8;
-}
-
-.zone-no {
-    --zone: #f87171;
+.report-figure figcaption {
+    margin-top: 0.7rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
 }
 
 .survey {
@@ -1017,12 +994,6 @@ footer {
     }
 
     .pipeline {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 480px) {
-    .matrix {
         grid-template-columns: 1fr;
     }
 }
