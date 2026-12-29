@@ -891,6 +891,10 @@ footer {
     color: #cbd5e1;
 }
 
+.dialog-body p a {
+    color: var(--primary);
+}
+
 .dialog-body .dialog-note {
     margin-top: 1.2rem;
     font-size: 0.9rem;
