@@ -248,10 +248,37 @@
         <section id="projects" class="section dark-bg">
             <div class="container">
                 <div class="section-header">
-                    <h2 class="section-title">Past Projects</h2>
+                    <h2 class="section-title">Projects</h2>
                     <div class="underline"></div>
                 </div>
                 <div class="projects-grid">
+                    <!-- PINTAR -->
+                    <div class="project-item glass card-hover project-wide animated-item">
+                        <div class="project-preview">
+                            <img src="pintar/cover.webp"
+                                alt="Illustration of telecom towers on a contour map, with a flooding river running between them">
+                        </div>
+                        <div class="project-details">
+                            <h3>PINTAR – Flood-Aware Tower Planning</h3>
+                            <p class="project-brief">A web-based GeoAI decision-support system, designed to help planners
+                                choose safer telecom tower sites and show disaster-response teams which areas a flood
+                                could affect.</p>
+                            <div class="project-meta">
+                                <span class="team-tag solo-tag">Final Year Project</span>
+                                <span class="team-tag status-tag">In progress</span>
+                            </div>
+                            <div class="tags">
+                                <span>GeoAI</span>
+                                <span>Machine Learning</span>
+                                <span>GIS</span>
+                                <span>Flood Resilience</span>
+                            </div>
+                            <button type="button" class="details-btn" data-project="pintar" aria-haspopup="dialog">
+                                Explore project<span class="sr-only">: PINTAR</span> <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- AISAVVY -->
                     <div class="project-item glass card-hover animated-item">
                         <div class="project-preview">
@@ -270,6 +297,9 @@
                                 <span>SME Integration</span>
                                 <span>Automation</span>
                             </div>
+                            <button type="button" class="details-btn" data-project="aisavvy" aria-haspopup="dialog">
+                                Explore project<span class="sr-only">: AISAVVY</span> <span aria-hidden="true">→</span>
+                            </button>
                         </div>
                     </div>
 
@@ -290,6 +320,9 @@
                                 <span>Fintech Security</span>
                                 <span>Mobile Dev</span>
                             </div>
+                            <button type="button" class="details-btn" data-project="mysecure" aria-haspopup="dialog">
+                                Explore project<span class="sr-only">: MySecure</span> <span aria-hidden="true">→</span>
+                            </button>
                         </div>
                     </div>
 
@@ -321,6 +354,9 @@
                                 <span>Cybersecurity</span>
                                 <span>LLM</span>
                             </div>
+                            <button type="button" class="details-btn" data-project="scamblock" aria-haspopup="dialog">
+                                Explore project<span class="sr-only">: ScamBlock</span> <span aria-hidden="true">→</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -406,6 +442,232 @@
             </div>
         </div>
     </footer>
+
+
+    <!-- Project detail views -->
+    <dialog class="project-dialog" id="project-pintar" aria-labelledby="project-pintar-title">
+        <div class="dialog-bar">
+            <button type="button" class="dialog-nav" data-step="-1">← <span>Previous</span></button>
+            <button type="button" class="dialog-nav" data-step="1"><span>Next</span> →</button>
+            <button type="button" class="dialog-close" aria-label="Close project details">✕</button>
+        </div>
+        <img class="dialog-cover" src="pintar/cover.webp" alt="" loading="lazy">
+        <div class="dialog-body">
+            <h2 id="project-pintar-title" tabindex="-1">PINTAR</h2>
+            <p class="dialog-sub">Flood-aware planning for telecom towers</p>
+            <div class="project-meta"><span class="team-tag solo-tag">Final Year Project</span><span class="team-tag status-tag">In progress</span></div>
+
+            <h3>The problem</h3>
+            <p>When floods hit, people depend on their phones to get warnings and call for help. The information needed to
+                plan for that, such as flood history, terrain, coverage, population and roads, sits in separate places.
+                Coverage-focused planning can miss the hazards around a site, and response teams have no single map of the
+                communities, routes and towers at risk.</p>
+
+            <h3>What PINTAR is designed to do</h3>
+            <p>PINTAR stands for Predictive Intelligence for Network Tower Allocation and Risk-assessment. The
+                design brings those layers into one map, scores candidate tower sites and shows
+                the reasons behind each ranking.</p>
+            <ul class="feature-list">
+                <li><strong>Site planners</strong> will compare and rank candidate sites by flood and wind exposure, terrain,
+                    coverage, population and access.</li>
+                <li><strong>Response teams</strong> will check flood-prone communities, evacuation routes, emergency
+                    facilities and nearby towers before a flood arrives.</li>
+                <li><strong>Both</strong> will be able to export a PDF report of the results.</li>
+            </ul>
+
+            <h3>How it will work</h3>
+            <ol class="pipeline">
+                <li>
+                    <h4>Collect</h4>
+                    <p>Elevation, satellite flood history, network coverage, weather, population, buildings and roads.</p>
+                    <p class="step-tools">Copernicus DEM, Sentinel-1, Open-Meteo, WorldPop, OpenStreetMap</p>
+                </li>
+                <li>
+                    <h4>Align</h4>
+                    <p>Bring every source to the same map grid, area and time period.</p>
+                    <p class="step-tools">Google Earth Engine, Python</p>
+                </li>
+                <li>
+                    <h4>Analyse</h4>
+                    <p>Clean the layers, overlay them and sort them into standard risk categories.</p>
+                    <p class="step-tools">QGIS</p>
+                </li>
+                <li>
+                    <h4>Score</h4>
+                    <p>Rate each candidate site for hazard risk and coverage, then rank the results.</p>
+                    <p class="step-tools">Random forest</p>
+                </li>
+                <li>
+                    <h4>Serve</h4>
+                    <p>Answer map queries and send results to the browser.</p>
+                    <p class="step-tools">FastAPI, GeoJSON</p>
+                </li>
+                <li>
+                    <h4>Explore</h4>
+                    <p>Test a location, compare sites and download a suitability report.</p>
+                    <p class="step-tools">Leaflet.js or Streamlit</p>
+                </li>
+            </ol>
+
+            <h3>How a site will be judged</h3>
+            <p>Each site is placed by two questions: how safe is the ground, and how useful and reachable is the
+                location?</p>
+            <div class="matrix">
+                <div class="zone zone-go"><span>Safer ground, easy access</span><h4>Optimal deployment</h4>
+                    <p>High demand, good access and stable terrain.</p></div>
+                <div class="zone zone-care"><span>Hazardous ground, easy access</span><h4>High-value risk</h4>
+                    <p>Worth serving, but needs specialised engineering.</p></div>
+                <div class="zone zone-later"><span>Safer ground, hard access</span><h4>Secondary priority</h4>
+                    <p>Safe, but with low demand or difficult logistics.</p></div>
+                <div class="zone zone-no"><span>Hazardous ground, hard access</span><h4>Absolute exclusion</h4>
+                    <p>Unsafe and impractical, so no tower is built.</p></div>
+            </div>
+
+            <h3>What people said</h3>
+            <p>An early questionnaire shaped the requirements. These are the answers from nine civilian respondents.</p>
+            <ul class="survey">
+                <li>
+                    <span>Rated mobile coverage during a flood as very important</span><strong>9 of 9</strong>
+                    <div class="survey-track" aria-hidden="true"><div style="width: 100.0%"></div></div>
+                </li>
+                <li>
+                    <span>Said better-placed towers could improve communication in a flood</span><strong>8 of 9</strong>
+                    <div class="survey-track" aria-hidden="true"><div style="width: 88.9%"></div></div>
+                </li>
+                <li>
+                    <span>Chose emergency access as a factor in picking a site</span><strong>8 of 9</strong>
+                    <div class="survey-track" aria-hidden="true"><div style="width: 88.9%"></div></div>
+                </li>
+                <li>
+                    <span>Would support a tower in a safe location near them</span><strong>7 of 9</strong>
+                    <div class="survey-track" aria-hidden="true"><div style="width: 77.8%"></div></div>
+                </li>
+            </ul>
+            <p class="dialog-note">This is a small sample, so the findings are preliminary.</p>
+
+            <h3>Design artifacts</h3>
+            <p>Select a diagram to open it at full size.</p>
+            <div class="artifact-grid">
+                <a href="pintar/data-flow.webp" target="_blank" rel="noopener">
+                    <img src="pintar/data-flow.webp" alt="Data flow diagram: external sources are aligned, cleaned, stored, scored for risk and suitability, then ranked and presented to users" loading="lazy">
+                    <strong>Data flow</strong>
+                    <span>How raw map data becomes a ranked list of sites</span>
+                </a>
+                <a href="pintar/user-flow.webp" target="_blank" rel="noopener">
+                    <img src="pintar/user-flow.webp" alt="Flowchart: users open the map, choose a planning or response task, review results and export a PDF report" loading="lazy">
+                    <strong>User journey</strong>
+                    <span>Separate paths for site planners and response teams</span>
+                </a>
+                <a href="pintar/use-case.webp" target="_blank" rel="noopener">
+                    <img src="pintar/use-case.webp" alt="Use case diagram for site planners, disaster-response teams and system administrators" loading="lazy">
+                    <strong>Use cases</strong>
+                    <span>Who can do what in the system</span>
+                </a>
+                <a href="pintar/database.webp" target="_blank" rel="noopener">
+                    <img src="pintar/database.webp" alt="Entity-relationship diagram linking users, candidate sites, spatial layers, towers and suitability assessments" loading="lazy">
+                    <strong>Database design</strong>
+                    <span>How sites, map layers and assessments connect</span>
+                </a>
+            </div>
+
+            <h3>Where it stands</h3>
+            <p>Requirements and system design are drafted. Building the prototype and validating it against spatial
+                reference data are the next stages. PINTAR is meant for early screening and does not replace engineering
+                checks, field surveys or official approval.</p>
+            <div class="tags"><span>GeoAI</span><span>Machine Learning</span><span>GIS</span><span>Remote Sensing</span><span>FastAPI</span><span>Flood Resilience</span></div>
+        </div>
+    </dialog>
+
+    <dialog class="project-dialog" id="project-aisavvy" aria-labelledby="project-aisavvy-title">
+        <div class="dialog-bar">
+            <button type="button" class="dialog-nav" data-step="-1">← <span>Previous</span></button>
+            <button type="button" class="dialog-nav" data-step="1"><span>Next</span> →</button>
+            <button type="button" class="dialog-close" aria-label="Close project details">✕</button>
+        </div>
+        <img class="dialog-cover" src="AISAVVY_thumbnail.jpeg" alt="" loading="lazy">
+        <div class="dialog-body">
+            <h2 id="project-aisavvy-title" tabindex="-1">AISAVVY</h2>
+            <p class="dialog-sub">The far-reaching AI laboratory</p>
+            <div class="project-meta"><span class="team-tag ">Collaborative Project</span></div>
+
+            <h3>The problem</h3>
+            <p>Small and medium enterprises in Malaysia face a technical gap when they try to bring AI into their
+                business.</p>
+
+            <h3>What AISAVVY does</h3>
+            <p>AISAVVY is a business AI integration platform designed to bridge that gap. It is delivered as software as a
+                service and focuses on automation for smaller businesses.</p>
+
+            <h3>Who it is for</h3>
+            <p>Malaysian SMEs that want to use AI in their business.</p>
+            <div class="tags"><span>AI</span><span>SaaS</span><span>SME Integration</span><span>Automation</span></div>
+        </div>
+    </dialog>
+
+    <dialog class="project-dialog" id="project-mysecure" aria-labelledby="project-mysecure-title">
+        <div class="dialog-bar">
+            <button type="button" class="dialog-nav" data-step="-1">← <span>Previous</span></button>
+            <button type="button" class="dialog-nav" data-step="1"><span>Next</span> →</button>
+            <button type="button" class="dialog-close" aria-label="Close project details">✕</button>
+        </div>
+        <img class="dialog-cover" src="MySecure_thumbnail.jpeg" alt="" loading="lazy">
+        <div class="dialog-body">
+            <h2 id="project-mysecure-title" tabindex="-1">MySecure</h2>
+            <p class="dialog-sub">Human-friendly scam detection and prevention</p>
+            <div class="project-meta"><span class="team-tag ">Collaborative Project</span></div>
+
+            <h3>The problem</h3>
+            <p>Financial fraud and illegal investment schemes target everyday people.</p>
+
+            <h3>What MySecure does</h3>
+            <p>MySecure is a mobile application that tackles these schemes in two ways.</p>
+            <ul class="feature-list">
+                <li><strong>Community engagement:</strong> Involves the public in combating scams.</li>
+                <li><strong>Hybrid AI:</strong> Supports scam detection and prevention.</li>
+            </ul>
+
+            <h3>Related project</h3>
+            <p>ScamBlock takes on online fraud from the browser.</p>
+            <button type="button" class="details-btn" data-project="scamblock">See ScamBlock <span
+                    aria-hidden="true">→</span></button>
+            <div class="tags"><span>Hybrid AI</span><span>Fintech Security</span><span>Mobile Dev</span></div>
+        </div>
+    </dialog>
+
+    <dialog class="project-dialog" id="project-scamblock" aria-labelledby="project-scamblock-title">
+        <div class="dialog-bar">
+            <button type="button" class="dialog-nav" data-step="-1">← <span>Previous</span></button>
+            <button type="button" class="dialog-nav" data-step="1"><span>Next</span> →</button>
+            <button type="button" class="dialog-close" aria-label="Close project details">✕</button>
+        </div>
+        <img class="dialog-cover" src="ScamBlock_thumbnail.jpeg" alt="" loading="lazy">
+        <div class="dialog-body">
+            <h2 id="project-scamblock-title" tabindex="-1">ScamBlock</h2>
+            <p class="dialog-sub">AI mimic fraud detection for the browser</p>
+            <div class="project-meta"><span class="team-tag ">Collaborative Project</span></div>
+
+            <h3>The problem</h3>
+            <p>Phishing, malware and data breaches put people at risk online. ScamBlock is built to defend against them
+                proactively.</p>
+
+            <h3>What ScamBlock does</h3>
+            <p>ScamBlock combines a browser extension with a web platform.</p>
+            <ul class="feature-list">
+                <li><strong>Risk assessment:</strong> A fine-tuned Qwen 2.5 language model assesses how risky something
+                    is.</li>
+                <li><strong>Link analysis:</strong> Links are checked in real time using the VirusTotal API.</li>
+                <li><strong>Chatbot:</strong> People can ask complex questions about scams and get fast answers.</li>
+                <li><strong>Threat intelligence:</strong> A data pipeline combines NSRC, PDRM, MCMC and open-source
+                    intelligence.</li>
+            </ul>
+
+            <h3>Related project</h3>
+            <p>MySecure tackles financial fraud through a mobile app.</p>
+            <button type="button" class="details-btn" data-project="mysecure">See MySecure <span
+                    aria-hidden="true">→</span></button>
+            <div class="tags"><span>Generative AI</span><span>API Engineering</span><span>Cybersecurity</span><span>LLM</span></div>
+        </div>
+    </dialog>
 
     <script src="script.js"></script>
 </body>
