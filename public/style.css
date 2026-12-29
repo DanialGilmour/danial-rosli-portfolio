@@ -783,8 +783,7 @@ footer {
 }
 
 .details-btn:focus-visible,
-.dialog-bar button:focus-visible,
-.artifact-grid a:focus-visible {
+.dialog-bar button:focus-visible {
     outline: 2px solid var(--secondary);
     outline-offset: 3px;
 }
@@ -999,39 +998,6 @@ footer {
     background: var(--primary);
 }
 
-.artifact-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    margin-top: 1.2rem;
-}
-
-.artifact-grid a {
-    color: var(--text-main);
-    text-decoration: none;
-}
-
-.artifact-grid img {
-    display: block;
-    width: 100%;
-    height: 240px;
-    padding: 0.8rem;
-    margin-bottom: 0.7rem;
-    object-fit: contain;
-    background: #fff;
-    border-radius: 0.8rem;
-}
-
-.artifact-grid a:hover strong {
-    color: var(--primary);
-}
-
-.artifact-grid span {
-    display: block;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-}
-
 @media (max-width: 768px) {
     .project-dialog {
         width: 100%;
@@ -1050,8 +1016,7 @@ footer {
         padding: 1.5rem;
     }
 
-    .pipeline,
-    .artifact-grid {
+    .pipeline {
         grid-template-columns: 1fr;
     }
 }
