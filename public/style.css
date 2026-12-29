@@ -731,6 +731,273 @@ footer {
     border: 2px solid var(--primary);
 }
 
+/* --- Project Detail Views --- */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.status-tag {
+    color: var(--primary);
+    border-color: rgba(74, 222, 128, 0.4);
+}
+
+.status-tag::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.details-btn {
+    align-self: flex-start;
+    margin-top: 2rem;
+    padding: 0.8rem 1.6rem;
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    border-radius: 50rem;
+    background: transparent;
+    color: var(--primary);
+    font: 600 0.95rem 'Inter', sans-serif;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.project-item .tags {
+    margin-top: auto;
+}
+
+.details-btn:hover {
+    background: var(--primary);
+    color: var(--bg-dark);
+}
+
+.details-btn:focus-visible,
+.dialog-bar button:focus-visible,
+.report-figure a:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+.dialog-open {
+    overflow: hidden;
+}
+
+.project-dialog {
+    width: min(920px, calc(100% - 2rem));
+    max-height: calc(100dvh - 3rem);
+    margin: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #111113;
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+    border-radius: 1.5rem;
+}
+
+.project-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+}
+
+.project-dialog[open] {
+    animation: dialog-in 0.3s ease;
+}
+
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+.dialog-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem;
+    background: #111113;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.dialog-bar button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 50rem;
+    background: transparent;
+    color: var(--text-muted);
+    font: 500 0.95rem 'Inter', sans-serif;
+    cursor: pointer;
+}
+
+.dialog-bar button:hover {
+    background: var(--glass-border);
+    color: var(--text-main);
+}
+
+.dialog-bar .dialog-close {
+    margin-left: auto;
+}
+
+.dialog-cover {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: 50% 35%;
+}
+
+.dialog-body {
+    padding: 2.5rem;
+}
+
+.dialog-body h2 {
+    font-size: 2.4rem;
+    line-height: 1.2;
+    outline: none;
+}
+
+.dialog-sub {
+    margin: 0.3rem 0 1.2rem;
+    color: var(--secondary);
+    font-size: 1.15rem;
+}
+
+.dialog-body h3 {
+    margin: 2.5rem 0 0.8rem;
+    font-size: 1.4rem;
+}
+
+.dialog-body p,
+.dialog-body .feature-list {
+    max-width: 70ch;
+}
+
+.dialog-body p:not(.dialog-sub) {
+    color: #cbd5e1;
+}
+
+.dialog-body .dialog-note {
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+}
+
+.dialog-body .details-btn {
+    margin-top: 1rem;
+}
+
+.pipeline {
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem 1.5rem;
+    margin-top: 1.2rem;
+}
+
+.pipeline li {
+    counter-increment: step;
+    padding-top: 1rem;
+    border-top: 2px solid rgba(74, 222, 128, 0.4);
+}
+
+.pipeline h4::before {
+    content: counter(step) '. ';
+    color: var(--primary);
+}
+
+.pipeline p {
+    font-size: 0.95rem;
+}
+
+.dialog-body .pipeline .step-tools {
+    margin-top: 0.4rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.report-figure {
+    max-width: 640px;
+    margin: 1.2rem auto 0;
+}
+
+.report-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+}
+
+.survey {
+    list-style: none;
+    display: grid;
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+}
+
+.survey li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem 1.5rem;
+    align-items: end;
+}
+
+.survey-track {
+    grid-column: 1 / -1;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--glass-border);
+}
+
+.survey-track div {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--primary);
+}
+
+@media (max-width: 768px) {
+    .project-dialog {
+        width: 100%;
+        max-width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .dialog-cover {
+        height: 200px;
+    }
+
+    .dialog-body {
+        padding: 1.5rem;
+    }
+
+    .pipeline {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-dialog[open] {
+        animation: none;
+    }
+}
+
 /* Mobile Responsive */
 @media (max-width: 768px) {
     #hero h1 {

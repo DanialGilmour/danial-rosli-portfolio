@@ -71,3 +71,63 @@ window.addEventListener('DOMContentLoaded', () => {
         el.classList.add('active');
     });
 });
+
+// Project Detail Views
+// Each project has a <dialog id="project-NAME">, and #project-NAME in the URL opens it directly.
+const projectDialogs = [...document.querySelectorAll('.project-dialog')];
+
+function openProject(id) {
+    const dialog = document.getElementById(`project-${id}`);
+    if (!dialog || dialog.open) return;
+    const current = projectDialogs.find(d => d.open);
+    if (current) {
+        // Moving between projects: keep the button that opened the first one, to return focus to it
+        dialog.opener = current.opener;
+        current.opener = null;
+        current.switching = true;
+        current.close();
+    } else {
+        dialog.opener = document.activeElement;
+    }
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    dialog.querySelector('h2').focus({ preventScroll: true });
+    document.documentElement.classList.add('dialog-open');
+    history.replaceState(null, '', `#project-${id}`);
+}
+
+function openProjectFromHash() {
+    const match = location.hash.match(/^#project-([a-z]+)$/);
+    if (match) openProject(match[1]);
+}
+
+document.querySelectorAll('[data-project]').forEach(button => {
+    button.addEventListener('click', () => openProject(button.dataset.project));
+});
+
+projectDialogs.forEach((dialog, index) => {
+    dialog.querySelectorAll('[data-step]').forEach(button => {
+        button.addEventListener('click', () => {
+            const count = projectDialogs.length;
+            const next = projectDialogs[(index + Number(button.dataset.step) + count) % count];
+            openProject(next.id.replace('project-', ''));
+        });
+    });
+    dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    // A click on the dialog element itself is a click on the backdrop
+    dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+        if (dialog.switching) {
+            dialog.switching = false;
+            return;
+        }
+        document.documentElement.classList.remove('dialog-open');
+        history.replaceState(null, '', location.pathname + location.search);
+        if (dialog.opener) dialog.opener.focus({ preventScroll: true });
+    });
+});
+
+window.addEventListener('hashchange', openProjectFromHash);
+openProjectFromHash();
