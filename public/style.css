@@ -741,10 +741,6 @@ footer {
     white-space: nowrap;
 }
 
-.solo-tag::before {
-    content: '🎓';
-}
-
 .status-tag {
     color: var(--primary);
     border-color: rgba(74, 222, 128, 0.4);
